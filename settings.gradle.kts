@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Monitor"
+rootProject.name = "VideoMonitor"
 include(":app")
