@@ -69,6 +69,22 @@ android {
     ndkVersion = "27.2.12479018"
 }
 
+androidComponents {
+    onVariants { variant ->
+        if (variant.buildType == "release") {
+            variant.outputs.forEach { output ->
+                val version = "${output.versionName.get()}(${output.versionCode.get()})"
+                output.outputFileName.set("${rootProject.name}-${version}.apk")
+            }
+        } else if (variant.buildType == "debug") {
+            variant.outputs.forEach { output ->
+                val version = "${output.versionName.get()}(${output.versionCode.get()})"
+                output.outputFileName.set("${rootProject.name}-${version}-debug.apk")
+            }
+        }
+    }
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.adaptive)
